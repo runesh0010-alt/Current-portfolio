@@ -143,7 +143,7 @@
     document.body.classList.remove('hero-ready');
     introEl.classList.remove('intro-done', 'intro-exiting');
     clearTimeout(introTimer);
-    introTimer = setTimeout(() => finishIntro(false), 2350);
+    introTimer = setTimeout(() => finishIntro(false), 1850);
   }
 
   startIntro();
