@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Runesh N — UI/UX Designer &amp; Creative Frontend Developer</title>
+  <meta name="description" content="Cinematic 3D portfolio of Runesh N, UI/UX Designer and Creative Frontend Developer pursuing B.Tech in Information Technology at Mount Zion College of Engineering and Technology (2028).">
+  <meta name="author" content="Runesh N">
+  <meta name="theme-color" content="#05070e">
+
+  <link rel="canonical" href="https://runeshh.online/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://runeshh.online/">
+  <meta property="og:title" content="Runesh N — UI/UX Designer &amp; Creative Frontend Developer">
+  <meta property="og:description" content="I design thoughtful digital experiences and transform creative ideas into interactive products.">
+  <meta property="og:site_name" content="Runesh N Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Runesh N — UI/UX Designer &amp; Creative Frontend Developer">
+  <meta name="twitter:description" content="I design thoughtful digital experiences and transform creative ideas into interactive products.">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.remove('no-js');</script>
+
+  <!-- Three.js Import Map (Lightweight ES Module with CSS 3D fallback) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body data-active-section="hero">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ==========================================
+       00. CINEMATIC OPENING TITLE SEQUENCE
+       ========================================== -->
+  <div class="cinematic-intro" id="cinematic-intro" role="dialog" aria-label="Cinematic introduction" aria-modal="false">
+    <div class="intro-atmosphere" aria-hidden="true">
+      <div class="intro-beam"></div>
+      <div class="intro-vignette"></div>
+      <div class="intro-grain"></div>
+    </div>
+
+    <div class="intro-stage">
+      <div class="intro-frame-meta mono-tag">
+        <span>SEQUENCE 01</span>
+        <span class="intro-dot" aria-hidden="true"></span>
+        <span>DIGITAL UNIVERSE</span>
+      </div>
+
+      <div class="intro-monogram" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" class="intro-svg">
+          <defs>
+            <linearGradient id="introGrad" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8b5cf6"/>
+              <stop offset="50%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <polygon class="intro-hex-outer" points="60,6 108,33 108,87 60,114 12,87 12,33" stroke="url(#introGrad)" stroke-width="1.6"/>
+          <polygon class="intro-hex-inner" points="60,20 94,40 94,80 60,100 26,80 26,40" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <text x="60" y="69" text-anchor="middle" class="intro-letters" font-family="Syne, sans-serif" font-weight="800" font-size="30" letter-spacing="3">RN</text>
+        </svg>
+      </div>
+
+      <div class="intro-titles">
+        <p class="intro-kicker mono-tag">A CREATIVE PORTFOLIO EXPERIENCE</p>
+        <p class="intro-name">RUNESH N</p>
+        <p class="intro-sub">UI/UX DESIGNER &amp; CREATIVE FRONTEND DEVELOPER</p>
+      </div>
+
+      <div class="intro-progress-track" aria-hidden="true">
+        <div class="intro-progress-bar"></div>
+      </div>
+    </div>
+
+    <button type="button" class="intro-skip-btn mono-tag" id="intro-skip-btn" aria-label="Skip opening sequence">
+      <span>Skip Intro</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 12h14M13 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Custom Cursor & Volumetric Spotlight (Desktop Fine Pointer Only) -->
+  <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <div class="cursor-ring"></div>
+    <div class="cursor-dot"></div>
+    <span class="cursor-label mono-tag"></span>
+  </div>
+
+  <!-- Ambient Spatial Layer (Shifts smoothly per chapter) -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-indigo"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-noise"></div>
+  </div>
+
+  <!-- Cinematic Scroll Storytelling Telemetry Rail -->
+  <aside class="story-rail" aria-label="Chapter progress">
+    <div class="story-rail-track" aria-hidden="true">
+      <div class="story-rail-fill" id="story-rail-fill"></div>
+    </div>
+    <nav class="story-rail-nav" aria-label="Section quick jump">
+      <a href="#hero" class="rail-dot active" data-rail="hero" aria-label="Hero"><span>00</span></a>
+      <a href="#about" class="rail-dot" data-rail="about" aria-label="About"><span>01</span></a>
+      <a href="#skills" class="rail-dot" data-rail="skills" aria-label="Skills"><span>02</span></a>
+      <a href="#projects" class="rail-dot" data-rail="projects" aria-label="Projects"><span>03</span></a>
+      <a href="#experience" class="rail-dot" data-rail="experience" aria-label="Experience"><span>04</span></a>
+      <a href="#contact" class="rail-dot" data-rail="contact" aria-label="Contact"><span>05</span></a>
+    </nav>
+  </aside>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand magnetic" aria-label="Runesh N Home">
+        <span class="brand-mark" aria-hidden="true">RN</span>
+        <span class="brand-text">
+          <span class="brand-name">RUNESH N</span>
+          <span class="brand-role">UI/UX &amp; Frontend</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Optional Subtle Interface Sound Toggle (OFF by default) -->
+        <button
+          type="button"
+          class="sound-toggle"
+          id="sound-toggle"
+          aria-pressed="false"
+          aria-label="Enable interface sound effects"
+          title="Toggle subtle UI sound effects (off by default)"
+        >
+          <span class="sound-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="sound-text mono-tag">SFX OFF</span>
+        </button>
+
+        <a href="#contact" class="availability-pill magnetic">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Open for Internships</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-link">01 / About</a>
+        <a href="#skills" class="mobile-link">02 / Skills</a>
+        <a href="#projects" class="mobile-link">03 / Projects</a>
+        <a href="#experience" class="mobile-link">04 / Experience</a>
+        <a href="#contact" class="mobile-link">05 / Contact</a>
+        <div class="mobile-drawer-footer">
+          <span class="availability-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Available for Internships &amp; Collaborations</span>
+          </span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==========================================
+         01. HERO — IMMERSIVE 3D DIGITAL WORLD
+         ========================================== -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge hero-stagger">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Available for Internships &amp; Collaborations</span>
+          </div>
+
+          <p class="hero-eyebrow hero-stagger">UI/UX Designer &amp; Creative Frontend Developer</p>
+
+          <h1 class="hero-title hero-stagger" aria-label="RUNESH N">
+            <span class="title-line"><span class="title-solid">RUNESH</span></span>
+            <span class="title-line"><span class="title-outline">N</span><span class="title-accent">.</span></span>
+          </h1>
+
+          <p class="hero-description hero-stagger">
+            I design thoughtful digital experiences and transform creative ideas into interactive products.
+          </p>
+
+          <div class="hero-cta-group hero-stagger">
+            <a href="#projects" class="btn btn-primary magnetic" data-cursor="Explore">
+              <span>Explore My Work</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary magnetic" data-cursor="Connect">
+              <span>Let&rsquo;s Connect</span>
+            </a>
+          </div>
+
+          <dl class="hero-meta hero-stagger">
+            <div class="meta-item">
+              <dt>Degree</dt>
+              <dd>B.Tech IT &rsquo;28</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Institution</dt>
+              <dd>Mount Zion CET</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Based in</dt>
+              <dd>Tamil Nadu, India</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Multi-Orbital Interactive 3D World -->
+        <div class="hero-visual" id="hero-3d-stage" data-cursor="Orbit" aria-label="Interactive 3D orbital core sculpture">
+          <div class="hero-aura" aria-hidden="true"></div>
+          <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+          <!-- Graceful CSS 3D Kinetic Orb Fallback -->
+          <div class="hero-css-fallback" id="hero-css-fallback" aria-hidden="true">
+            <div class="kinetic-scene">
+              <div class="orbit-ring ring-outer"></div>
+              <div class="orbit-ring ring-mid"></div>
+              <div class="orbit-ring ring-inner"></div>
+              <div class="core-sphere">
+                <div class="core-facet"></div>
+                <div class="core-highlight"></div>
+              </div>
+              <div class="geo-node node-a"></div>
+              <div class="geo-node node-b"></div>
+              <div class="geo-node node-c"></div>
+            </div>
+          </div>
+
+          <div class="visual-hud-top" aria-hidden="true">
+            <span class="mono-tag">CORE // V.02</span>
+            <span class="mono-tag accent-cyan">SPATIAL FIELD ACTIVE</span>
+          </div>
+
+          <div class="visual-caption">
+            <span class="mono-tag">MULTI-ORBITAL 3D SCULPTURE</span>
+            <span class="caption-hint">Move cursor to warp field</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-line" aria-hidden="true"></span>
+        <span class="mono-tag">ENTER STORY</span>
+      </a>
+    </section>
+
+    <!-- ==========================================
+         02. ABOUT — PINNED EDITORIAL STORYTELLING
+         ========================================== -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono-tag">01 / PROLOGUE &amp; IDENTITY</span>
+          <h2 class="section-title kinetic-heading">Bridging human-centered design with clean frontend craft.</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Pinned Architectural Identity Dossier (Desktop Sticky) -->
+          <aside class="identity-card glass-panel tilt-surface spotlight-card reveal" aria-label="Academic and Developer Profile Card">
+            <div class="identity-card-top">
+              <div class="identity-crest" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" class="crest-svg">
+                  <defs>
+                    <linearGradient id="crestGrad" x1="10" y1="10" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#8b5cf6"/>
+                      <stop offset="50%" stop-color="#6366f1"/>
+                      <stop offset="100%" stop-color="#22d3ee"/>
+                    </linearGradient>
+                  </defs>
+                  <polygon points="60,6 108,33 108,87 60,114 12,87 12,33" stroke="url(#crestGrad)" stroke-width="1.5" fill="rgba(139,92,246,0.06)"/>
+                  <polygon points="60,18 96,39 96,81 60,102 24,81 24,39" stroke="rgba(255,255,255,0.12)" stroke-width="1" fill="none"/>
+                  <text x="60" y="68" text-anchor="middle" fill="#f8fafc" font-family="Syne, sans-serif" font-weight="800" font-size="30" letter-spacing="2">RN</text>
+                </svg>
+              </div>
+              <div class="identity-status">
+                <span class="mono-tag">IDENTITY DOSSIER</span>
+                <h3>Runesh N</h3>
+                <p>Pudukkottai, Tamil Nadu, India</p>
+              </div>
+            </div>
+
+            <div class="identity-specs">
+              <div class="spec-row">
+                <span class="spec-label">Current Program</span>
+                <span class="spec-value">B.Tech Information Technology</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Institution</span>
+                <span class="spec-value">Mount Zion College of Engineering and Technology</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Expected Graduation</span>
+                <span class="spec-value">2028</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Prior Foundation</span>
+                <span class="spec-value">Diploma in Computer Science Engineering</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Focus Areas</span>
+                <span class="spec-value">UI/UX Design &amp; Frontend Engineering</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Narrative Sequence -->
+          <div class="about-narrative">
+            <div class="narrative-chapter glass-panel spotlight-card reveal">
+              <span class="mono-tag accent-cyan">CHAPTER 01 // ORIGIN</span>
+              <p class="about-lead">
+                I am an enthusiastic and self-motivated Information Technology undergraduate with a foundational
+                <strong>Diploma in Computer Science Engineering</strong>, currently pursuing my
+                <strong>B.Tech in Information Technology</strong> at
+                <strong>Mount Zion College of Engineering and Technology</strong> (expected graduation: 2028).
+              </p>
+              <p class="about-body">
+                My work sits at the intersection of <strong>UI/UX design</strong> and <strong>creative frontend development</strong>.
+                Having trained in both core computing logic and visual interface systems, I care deeply about how a product feels
+                from the first wireframe in Figma to the final responsive interaction in the browser.
+              </p>
+            </div>
+
+            <div class="philosophy-grid">
+              <article class="philosophy-block glass-panel spotlight-card reveal">
+                <span class="mono-tag accent-violet">CHAPTER 02 // DESIGN PHILOSOPHY</span>
+                <h3>Clarity before decoration</h3>
+                <p>
+                  Thoughtful typography, intentional whitespace, and disciplined visual hierarchy turn complex workflows into calm, intuitive interfaces. Motion should guide attention, never overwhelm it.
+                </p>
+              </article>
+
+              <article class="philosophy-block glass-panel spotlight-card reveal">
+                <span class="mono-tag accent-cyan">CHAPTER 03 // PROFESSIONAL GOALS</span>
+                <h3>Craft real-world products</h3>
+                <p>
+                  Seeking UI/UX design and frontend engineering internships where I can collaborate with product teams, contribute to scalable design systems, and build fast, accessible web experiences.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         03. SKILLS — INTERACTIVE CONSTELLATION & MATRIX
+         ========================================== -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="section-index mono-tag">02 / DISCIPLINES &amp; STACK</span>
+            <h2 class="section-title kinetic-heading">Design sensibilities backed by engineering fundamentals.</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter skills by category">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-skill-filter="all">All</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="design">Design</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="frontend">Frontend</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="tools">Tools</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="core">Core &amp; Data</button>
+          </div>
+        </div>
+
+        <!-- Interactive Skill Constellation Map -->
+        <div class="constellation-stage glass-panel reveal" aria-label="Interactive skill discipline map">
+          <div class="constellation-header">
+            <span class="mono-tag accent-cyan">INTERACTIVE SKILL PIPELINE</span>
+            <span class="constellation-hint">Select or hover a discipline node to trace workflow connections</span>
+          </div>
+          <svg viewBox="0 0 920 150" class="constellation-svg" role="img" aria-label="Design to Frontend to Tools to Core workflow constellation">
+            <defs>
+              <linearGradient id="constLine" x1="0" y1="0" x2="920" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8b5cf6"/>
+                <stop offset="45%" stop-color="#22d3ee"/>
+                <stop offset="75%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#34d399"/>
+              </linearGradient>
+            </defs>
+            <path class="const-track" d="M 115 75 C 215 25, 265 125, 365 75 C 465 25, 515 125, 615 75 C 715 25, 755 110, 815 75" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none"/>
+            <path class="const-flow" d="M 115 75 C 215 25, 265 125, 365 75 C 465 25, 515 125, 615 75 C 715 25, 755 110, 815 75" stroke="url(#constLine)" stroke-width="2.5" stroke-dasharray="10 10" fill="none"/>
+
+            <g class="const-node" data-const-target="design" tabindex="0" role="button" aria-label="Focus Design skills">
+              <circle cx="115" cy="75" r="24" class="node-halo"/>
+              <circle cx="115" cy="75" r="10" fill="#8b5cf6"/>
+              <text x="115" y="122" text-anchor="middle" class="node-title">DESIGN</text>
+              <text x="115" y="138" text-anchor="middle" class="node-sub">Figma · UI/UX · Systems</text>
+            </g>
+
+            <g class="const-node" data-const-target="frontend" tabindex="0" role="button" aria-label="Focus Frontend skills">
+              <circle cx="365" cy="75" r="24" class="node-halo"/>
+              <circle cx="365" cy="75" r="10" fill="#22d3ee"/>
+              <text x="365" y="122" text-anchor="middle" class="node-title">FRONTEND</text>
+              <text x="365" y="138" text-anchor="middle" class="node-sub">HTML5 · CSS3 · JS</text>
+            </g>
+
+            <g class="const-node" data-const-target="tools" tabindex="0" role="button" aria-label="Focus Tools skills">
+              <circle cx="615" cy="75" r="24" class="node-halo"/>
+              <circle cx="615" cy="75" r="10" fill="#6366f1"/>
+              <text x="615" y="122" text-anchor="middle" class="node-title">TOOLS</text>
+              <text x="615" y="138" text-anchor="middle" class="node-sub">GitHub · Supabase · Vercel</text>
+            </g>
+
+            <g class="const-node" data-const-target="core" tabindex="0" role="button" aria-label="Focus Core and Data skills">
+              <circle cx="815" cy="75" r="24" class="node-halo"/>
+              <circle cx="815" cy="75" r="10" fill="#34d399"/>
+              <text x="815" y="122" text-anchor="middle" class="node-title">CORE &amp; DATA</text>
+              <text x="815" y="138" text-anchor="middle" class="node-sub">Python · Java · SQL</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="skills-categories" id="skills-grid">
+          <!-- DESIGN -->
+          <article class="skill-category-card glass-panel tilt-surface spotlight-card reveal" data-skill-category="design">
+            <div class="category-head">
+              <div class="category-icon icon-violet" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                  <path d="M2 2l7.586 7.586"/>
+                  <circle cx="11" cy="11" r="2"/>
+                </svg>
+              </div>
+              <div>
+                <span class="mono-tag">01 / VISUAL &amp; PRODUCT</span>
+                <h3>Design</h3>
+              </div>
+            </div>
+            <p class="category-summary">
+              Structuring intuitive user journeys, component libraries, and high-craft interactive interfaces from early exploration to developer handoff.
+            </p>
+            <ul class="skill-pills">
+              <li class="skill-pill"><span>Figma</span><small>Interface &amp; Components</small></li>
+              <li class="skill-pill"><span>UI Design</span><small>Visual Systems &amp; Typography</small></li>
+              <li class="skill-pill"><span>UX Design</span><small>User Flows &amp; Usability</small></li>
+              <li class="skill-pill"><span>Wireframing</span><small>Low-to-Mid Fidelity</small></li>
+              <li class="skill-pill"><span>Prototyping</span><small>Interactive Flows</small></li>
+              <li class="skill-pill"><span>Design Systems</span><small>Tokens &amp; Reusable Patterns</small></li>
+            </ul>
+          </article>
+
+          <!-- FRONTEND -->
+          <article class="skill-category-card glass-panel tilt-surface spotlight-card reveal" data-skill-category="frontend">
+            <div class="category-head">
+              <div class="category-icon icon-cyan" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="16 18 22 12 16 6"/>
+                  <polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </div>
+              <div>
+                <span class="mono-tag">02 / WEB ENGINEERING</span>
+                <h3>Frontend</h3>
+              </div>
+            </div>
+            <p class="category-summary">
+              Translating visual concepts into semantic, accessible, and fluidly responsive interfaces with modern CSS architecture and clean JavaScript.
+            </p>
+            <ul class="skill-pills">
+              <li class="skill-pill"><span>HTML5</span><small>Semantic &amp; Accessible Markup</small></li>
+              <li class="skill-pill"><span>CSS3</span><small>Grid, Flexbox, 3D Transforms</small></li>
+              <li class="skill-pill"><span>JavaScript</span><small>ES6+, DOM &amp; Web APIs</small></li>
+              <li class="skill-pill"><span>Responsive Web Design</span><small>Mobile-First Fluid Layouts</small></li>
+            </ul>
+          </article>
+
+          <!-- TOOLS -->
+          <article class="skill-category-card glass-panel tilt-surface spotlight-card reveal" data-skill-category="tools">
+            <div class="category-head">
+              <div class="category-icon icon-indigo" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8M12 17v4"/>
+                </svg>
+              </div>
+              <div>
+                <span class="mono-tag">03 / WORKFLOW &amp; DEPLOY</span>
+                <h3>Tools</h3>
+              </div>
+            </div>
+            <p class="category-summary">
+              Streamlined development, version control, backend-as-a-service integration, and continuous static deployment pipelines.
+            </p>
+            <ul class="skill-pills">
+              <li class="skill-pill"><span>VS Code</span><small>Primary Development Workspace</small></li>
+              <li class="skill-pill"><span>GitHub</span><small>Version Control &amp; Collaboration</small></li>
+              <li class="skill-pill"><span>Supabase</span><small>Auth &amp; Postgres Backend</small></li>
+              <li class="skill-pill"><span>Netlify</span><small>Static Web Hosting</small></li>
+              <li class="skill-pill"><span>Vercel</span><small>Edge &amp; Preview Deployments</small></li>
+            </ul>
+          </article>
+
+          <!-- CORE & DATA -->
+          <article class="skill-category-card glass-panel tilt-surface spotlight-card reveal" data-skill-category="core">
+            <div class="category-head">
+              <div class="category-icon icon-emerald" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                </svg>
+              </div>
+              <div>
+                <span class="mono-tag">04 / COMPUTING FOUNDATIONS</span>
+                <h3>Core &amp; Data</h3>
+              </div>
+            </div>
+            <p class="category-summary">
+              Grounded in structured programming, object-oriented principles, and relational database modeling from CSE and IT coursework.
+            </p>
+            <ul class="skill-pills">
+              <li class="skill-pill"><span>Python</span><small>Scripting &amp; Problem Solving</small></li>
+              <li class="skill-pill"><span>Java</span><small>Core &amp; Object-Oriented Logic</small></li>
+              <li class="skill-pill"><span>SQL / MySQL</span><small>Schema Design &amp; Queries</small></li>
+              <li class="skill-pill"><span>Git</span><small>Branching &amp; CLI Workflows</small></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         04. PROJECTS — PRODUCT-LAUNCH SHOWCASE
+         ========================================== -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono-tag">03 / FEATURED PRODUCTIONS</span>
+          <h2 class="section-title kinetic-heading">Products &amp; systems crafted like flagship launches.</h2>
+        </div>
+
+        <div class="projects-showcase">
+          <!-- CASE STUDY 01: FINORA -->
+          <article class="project-card project-featured glass-panel tilt-surface spotlight-card curtain-reveal reveal" data-project-id="finora" data-theme-accent="violet" data-cursor="Inspect">
+            <div class="project-visual visual-finora">
+              <div class="visual-depth-layer">
+                <svg viewBox="0 0 640 360" fill="none" class="project-svg" role="img" aria-label="FINORA financial interface architectural diagram">
+                  <defs>
+                    <linearGradient id="finBg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0f172a"/>
+                      <stop offset="100%" stop-color="#191038"/>
+                    </linearGradient>
+                    <linearGradient id="finLine" x1="80" y1="240" x2="540" y2="110" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#8b5cf6"/>
+                      <stop offset="100%" stop-color="#22d3ee"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#finBg)"/>
+                  <g opacity="0.16" stroke="#94a3b8" stroke-width="1">
+                    <line x1="60" y1="70" x2="580" y2="70"/>
+                    <line x1="60" y1="140" x2="580" y2="140"/>
+                    <line x1="60" y1="210" x2="580" y2="210"/>
+                    <line x1="60" y1="280" x2="580" y2="280"/>
+                  </g>
+                  <rect x="52" y="42" width="536" height="276" rx="14" fill="rgba(10,14,26,0.72)" stroke="rgba(255,255,255,0.12)"/>
+                  <rect x="78" y="68" width="160" height="92" rx="10" fill="rgba(139,92,246,0.14)" stroke="rgba(139,92,246,0.4)"/>
+                  <rect x="94" y="86" width="56" height="8" rx="4" fill="#94a3b8" opacity="0.5"/>
+                  <rect x="94" y="108" width="110" height="16" rx="4" fill="#f8fafc" opacity="0.88"/>
+                  <rect x="94" y="134" width="76" height="8" rx="4" fill="#22d3ee" opacity="0.7"/>
+                  <rect x="256" y="68" width="150" height="92" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)"/>
+                  <rect x="272" y="86" width="60" height="8" rx="4" fill="#94a3b8" opacity="0.5"/>
+                  <rect x="272" y="108" width="94" height="16" rx="4" fill="#f8fafc" opacity="0.75"/>
+                  <rect x="424" y="68" width="138" height="92" rx="10" fill="rgba(34,211,238,0.08)" stroke="rgba(34,211,238,0.28)"/>
+                  <rect x="440" y="86" width="54" height="8" rx="4" fill="#94a3b8" opacity="0.5"/>
+                  <rect x="440" y="108" width="88" height="16" rx="4" fill="#22d3ee" opacity="0.85"/>
+                  <path class="svg-wave-anim" d="M84 265 C150 250, 190 210, 250 220 C310 230, 350 175, 415 182 C475 188, 515 142, 556 126" stroke="url(#finLine)" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="250" cy="220" r="5" fill="#8b5cf6"/>
+                  <circle cx="415" cy="182" r="5" fill="#6366f1"/>
+                  <circle cx="556" cy="126" r="6" fill="#22d3ee"/>
+                  <text x="78" y="302" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">FINORA // PERSONAL FINANCE UI CONCEPT</text>
+                </svg>
+              </div>
+              <span class="project-index mono-tag">01 / FLAGSHIP CONCEPT</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-category">UI/UX &amp; Frontend Product</span>
+                <span class="project-badge">Case Study</span>
+              </div>
+              <h3 class="project-title">FINORA</h3>
+              <p class="project-overview">
+                A calm, human-centered personal finance and expense intelligence workspace designed to turn cluttered spending logs into clear cash-flow decisions.
+              </p>
+
+              <div class="project-brief-grid">
+                <div>
+                  <span class="brief-label">Problem</span>
+                  <p>Traditional budgeting apps overwhelm students and young earners with dense tables and noisy alerts, discouraging daily tracking.</p>
+                </div>
+                <div>
+                  <span class="brief-label">Approach</span>
+                  <p>Designed a modular visual hierarchy in Figma with scannable budget cards, categorized cash-flow cues, and responsive web components.</p>
+                </div>
+              </div>
+
+              <div class="project-tech">
+                <span>Figma</span>
+                <span>Design Systems</span>
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+              </div>
+
+              <div class="project-actions">
+                <button type="button" class="btn btn-primary btn-sm magnetic case-study-trigger" data-project-id="finora">
+                  <span>Inspect Case Study</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE STUDY 02: SurveyNova -->
+          <article class="project-card glass-panel tilt-surface spotlight-card curtain-reveal reveal" data-project-id="surveynova" data-theme-accent="indigo" data-cursor="Inspect">
+            <div class="project-visual visual-surveynova">
+              <div class="visual-depth-layer">
+                <svg viewBox="0 0 640 360" fill="none" class="project-svg" role="img" aria-label="SurveyNova modular survey builder and analytics diagram">
+                  <defs>
+                    <linearGradient id="snBg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0a1124"/>
+                      <stop offset="100%" stop-color="#111936"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#snBg)"/>
+                  <rect x="48" y="42" width="236" height="276" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)"/>
+                  <rect x="68" y="66" width="120" height="10" rx="5" fill="#22d3ee" opacity="0.8"/>
+                  <rect x="68" y="96" width="196" height="44" rx="8" fill="rgba(139,92,246,0.14)" stroke="rgba(139,92,246,0.4)"/>
+                  <rect x="68" y="152" width="196" height="44" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+                  <rect x="68" y="208" width="196" height="44" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+                  <rect x="68" y="272" width="108" height="26" rx="6" fill="#6366f1" opacity="0.85"/>
+                  <rect x="304" y="42" width="288" height="276" rx="12" fill="rgba(10,14,26,0.72)" stroke="rgba(255,255,255,0.12)"/>
+                  <rect x="328" y="68" width="140" height="10" rx="5" fill="#f8fafc" opacity="0.8"/>
+                  <rect class="svg-bar" x="328" y="106" width="36" height="142" rx="6" fill="#8b5cf6" opacity="0.75"/>
+                  <rect class="svg-bar" x="378" y="146" width="36" height="102" rx="6" fill="#6366f1" opacity="0.75"/>
+                  <rect class="svg-bar" x="428" y="88" width="36" height="160" rx="6" fill="#22d3ee" opacity="0.85"/>
+                  <rect class="svg-bar" x="478" y="128" width="36" height="120" rx="6" fill="#8b5cf6" opacity="0.55"/>
+                  <rect class="svg-bar" x="528" y="168" width="36" height="80" rx="6" fill="#22d3ee" opacity="0.5"/>
+                  <text x="328" y="292" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">SURVEYNOVA // BUILDER &amp; ANALYTICS</text>
+                </svg>
+              </div>
+              <span class="project-index mono-tag">02 / PRODUCT PLATFORM</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-category">UX Architecture &amp; Web App</span>
+                <span class="project-badge">Case Study</span>
+              </div>
+              <h3 class="project-title">SurveyNova</h3>
+              <p class="project-overview">
+                A structured survey creation and response analytics platform engineered to make feedback collection effortless for respondents and insightful for creators.
+              </p>
+
+              <div class="project-brief-grid">
+                <div>
+                  <span class="brief-label">Problem</span>
+                  <p>Long, rigid questionnaires cause high drop-off rates and leave creators with fragmented spreadsheets instead of actionable summaries.</p>
+                </div>
+                <div>
+                  <span class="brief-label">Approach</span>
+                  <p>Built a progressive question-builder flow with clear step states, responsive form controls, and structured database-backed analytics views.</p>
+                </div>
+              </div>
+
+              <div class="project-tech">
+                <span>Figma</span>
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Supabase</span>
+              </div>
+
+              <div class="project-actions">
+                <button type="button" class="btn btn-primary btn-sm magnetic case-study-trigger" data-project-id="surveynova">
+                  <span>Inspect Case Study</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE STUDY 03: IoT-Based Smart Energy Meter -->
+          <article class="project-card glass-panel tilt-surface spotlight-card curtain-reveal reveal" data-project-id="iot-energy" data-theme-accent="cyan" data-cursor="Inspect">
+            <div class="project-visual visual-iot">
+              <div class="visual-depth-layer">
+                <svg viewBox="0 0 640 360" fill="none" class="project-svg" role="img" aria-label="IoT-Based Smart Energy Meter telemetry monitoring diagram">
+                  <defs>
+                    <linearGradient id="iotBg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#07131e"/>
+                      <stop offset="100%" stop-color="#0b1024"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#iotBg)"/>
+                  <circle cx="176" cy="176" r="96" stroke="rgba(34,211,238,0.22)" stroke-width="12"/>
+                  <path d="M176 80 A96 96 0 1 1 92 224" stroke="#22d3ee" stroke-width="12" stroke-linecap="round"/>
+                  <circle cx="176" cy="176" r="68" fill="rgba(10,14,26,0.75)" stroke="rgba(255,255,255,0.1)"/>
+                  <text x="176" y="170" text-anchor="middle" fill="#f8fafc" font-family="Syne, sans-serif" font-weight="700" font-size="22">kWh</text>
+                  <text x="176" y="196" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="12">LIVE TELEMETRY</text>
+                  <rect x="312" y="58" width="276" height="72" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)"/>
+                  <rect x="332" y="78" width="90" height="8" rx="4" fill="#94a3b8" opacity="0.5"/>
+                  <rect x="332" y="98" width="160" height="12" rx="4" fill="#f8fafc" opacity="0.8"/>
+                  <rect x="312" y="144" width="276" height="118" rx="10" fill="rgba(10,14,26,0.72)" stroke="rgba(139,92,246,0.3)"/>
+                  <polyline class="svg-wave-anim" points="334,230 374,212 414,220 454,180 494,194 534,164 566,174" stroke="#8b5cf6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="312" y="296" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">SMART ENERGY METER // IOT DASHBOARD</text>
+                </svg>
+              </div>
+              <span class="project-index mono-tag">03 / HARDWARE + WEB</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-category">IoT System &amp; Monitoring UI</span>
+                <span class="project-badge">Case Study</span>
+              </div>
+              <h3 class="project-title">IoT-Based Smart Energy Meter</h3>
+              <p class="project-overview">
+                A smart power monitoring system combining sensor telemetry with an intuitive web dashboard to visualize consumption patterns and detect abnormal load spikes.
+              </p>
+
+              <div class="project-brief-grid">
+                <div>
+                  <span class="brief-label">Problem</span>
+                  <p>Conventional utility meters provide delayed, opaque monthly totals, leaving households unable to track real-time consumption or waste.</p>
+                </div>
+                <div>
+                  <span class="brief-label">Approach</span>
+                  <p>Designed a high-contrast telemetry interface translating voltage, current, and kWh metrics into clear status gauges and threshold alerts.</p>
+                </div>
+              </div>
+
+              <div class="project-tech">
+                <span>IoT Telemetry</span>
+                <span>UI Design</span>
+                <span>HTML5 / CSS3</span>
+                <span>JavaScript</span>
+                <span>SQL</span>
+              </div>
+
+              <div class="project-actions">
+                <button type="button" class="btn btn-primary btn-sm magnetic case-study-trigger" data-project-id="iot-energy">
+                  <span>Inspect Case Study</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE STUDY 04: Interactive 3D Portfolio -->
+          <article class="project-card project-featured glass-panel tilt-surface spotlight-card curtain-reveal reveal" data-project-id="portfolio-arch" data-theme-accent="emerald" data-cursor="Inspect">
+            <div class="project-visual visual-portfolio">
+              <div class="visual-depth-layer">
+                <svg viewBox="0 0 640 360" fill="none" class="project-svg" role="img" aria-label="Creative 3D Portfolio architecture diagram">
+                  <defs>
+                    <linearGradient id="ptBg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#05070e"/>
+                      <stop offset="100%" stop-color="#140f2d"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#ptBg)"/>
+                  <circle cx="430" cy="176" r="108" stroke="rgba(139,92,246,0.35)" stroke-width="1.5" stroke-dasharray="6 6"/>
+                  <circle cx="430" cy="176" r="76" stroke="rgba(34,211,238,0.4)" stroke-width="1.5"/>
+                  <polygon points="430,118 480,147 480,205 430,234 380,205 380,147" fill="rgba(139,92,246,0.18)" stroke="#22d3ee" stroke-width="2"/>
+                  <rect x="60" y="96" width="220" height="18" rx="4" fill="#f8fafc" opacity="0.9"/>
+                  <rect x="60" y="130" width="180" height="10" rx="4" fill="#8b5cf6" opacity="0.75"/>
+                  <rect x="60" y="152" width="150" height="10" rx="4" fill="#94a3b8" opacity="0.45"/>
+                  <rect x="60" y="186" width="108" height="32" rx="8" fill="#6366f1"/>
+                  <rect x="180" y="186" width="96" height="32" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)"/>
+                  <text x="60" y="294" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">RUNESHH.ONLINE // THREE.JS + CSS3</text>
+                </svg>
+              </div>
+              <span class="project-index mono-tag">04 / LIVE PRODUCTION</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-category">Creative Frontend &amp; 3D Web</span>
+                <span class="project-badge badge-live">Live</span>
+              </div>
+              <h3 class="project-title">Interactive 3D Portfolio</h3>
+              <p class="project-overview">
+                A cinematic ground-up redesign of runeshh.online combining an opening title sequence, a multi-orbital Three.js 3D world, scroll storytelling, and zero-bloat deployment.
+              </p>
+
+              <div class="project-brief-grid">
+                <div>
+                  <span class="brief-label">Problem</span>
+                  <p>The previous portfolio relied on missing local image assets, static overlays, and non-functional form feedback.</p>
+                </div>
+                <div>
+                  <span class="brief-label">Approach</span>
+                  <p>Engineered a lightweight semantic architecture with WebGL + CSS 3D fallback, scroll choreography, and verified direct channels.</p>
+                </div>
+              </div>
+
+              <div class="project-tech">
+                <span>HTML5</span>
+                <span>CSS3 3D</span>
+                <span>JavaScript</span>
+                <span>Three.js</span>
+                <span>Vercel</span>
+              </div>
+
+              <div class="project-actions">
+                <button type="button" class="btn btn-primary btn-sm magnetic case-study-trigger" data-project-id="portfolio-arch">
+                  <span>Inspect Case Study</span>
+                </button>
+                <a href="https://github.com/runesh0010-alt/portfolio-update" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm magnetic">
+                  <span>GitHub</span>
+                </a>
+                <a href="https://runeshh.online" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm magnetic">
+                  <span>Live Site</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Verified Public GitHub Repositories Strip -->
+        <div class="repo-strip glass-panel spotlight-card reveal">
+          <div class="repo-strip-head">
+            <div>
+              <span class="mono-tag">OPEN SOURCE &amp; COURSEWORK REPOSITORIES</span>
+              <h3>More builds on GitHub</h3>
+            </div>
+            <a href="https://github.com/runesh0010-alt" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm magnetic">
+              <span>View GitHub Profile</span>
+            </a>
+          </div>
+          <div class="repo-links-grid">
+            <a href="https://github.com/runesh0010-alt/EX3-Micro-Blogging-" target="_blank" rel="noopener noreferrer" class="repo-item">
+              <span class="repo-name">EX3-Micro-Blogging-</span>
+              <span class="repo-meta">Web Lab Repository &rarr;</span>
+            </a>
+            <a href="https://github.com/runesh0010-alt/EX4-Food-delivery" target="_blank" rel="noopener noreferrer" class="repo-item">
+              <span class="repo-name">EX4-Food-delivery</span>
+              <span class="repo-meta">Web Lab Repository &rarr;</span>
+            </a>
+            <a href="https://github.com/runesh0010-alt/portfolio-update" target="_blank" rel="noopener noreferrer" class="repo-item">
+              <span class="repo-name">portfolio-update</span>
+              <span class="repo-meta">Production Portfolio &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         05. EXPERIENCE & EDUCATION — ANIMATED TIMELINE
+         ========================================== -->
+    <section id="experience" class="section timeline-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono-tag">04 / CHRONOLOGY</span>
+          <h2 class="section-title kinetic-heading">Experience, academic milestones &amp; credentials.</h2>
+        </div>
+
+        <ol class="timeline" id="animated-timeline">
+          <div class="timeline-beam" id="timeline-beam" aria-hidden="true"></div>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-marker marker-active" aria-hidden="true"></div>
+            <div class="timeline-content glass-panel spotlight-card">
+              <div class="timeline-top">
+                <span class="timeline-tag accent-cyan">INTERNSHIP EXPERIENCE</span>
+                <span class="timeline-period mono-tag">Infosystem IT Solutions</span>
+              </div>
+              <h3 class="timeline-title">Software &amp; Web Development Intern</h3>
+              <p class="timeline-desc">
+                Contributed to production web interfaces by implementing responsive HTML, CSS, and JavaScript UI components adhering to cross-browser standards. Executed MySQL schema checks and queries, debugged front-end defects to improve load responsiveness, and collaborated in team standups.
+              </p>
+              <div class="timeline-tags">
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>MySQL</span><span>Git</span><span>VS Code</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content glass-panel spotlight-card">
+              <div class="timeline-top">
+                <span class="timeline-tag accent-violet">UNDERGRADUATE DEGREE</span>
+                <span class="timeline-period mono-tag">2024 &ndash; 2028 (Expected)</span>
+              </div>
+              <h3 class="timeline-title">B.Tech in Information Technology</h3>
+              <p class="timeline-org">Mount Zion College of Engineering and Technology</p>
+              <p class="timeline-desc">
+                Advancing core knowledge across web technologies, system design, algorithms, and database systems while focusing practical studio time on UI/UX architecture and interactive frontend engineering.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content glass-panel spotlight-card">
+              <div class="timeline-top">
+                <span class="timeline-tag">DIPLOMA DEGREE</span>
+                <span class="timeline-period mono-tag">Technical Foundation</span>
+              </div>
+              <h3 class="timeline-title">Diploma in Computer Science Engineering (CSE)</h3>
+              <p class="timeline-org">Alagappa Government Polytechnic College, Karaikudi</p>
+              <p class="timeline-desc">
+                Completed intensive practical training in C, C++, Java, Data Structures, MySQL database management, and operating system fundamentals.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content glass-panel spotlight-card">
+              <div class="timeline-top">
+                <span class="timeline-tag">HIGHER SECONDARY</span>
+                <span class="timeline-period mono-tag">Graduated 2022</span>
+              </div>
+              <h3 class="timeline-title">Higher Secondary Education (HSC)</h3>
+              <p class="timeline-org">St. Joseph Matriculation Higher Secondary School, Thirumayam</p>
+              <p class="timeline-desc">
+                Built foundational analytical and quantitative skills in Mathematics, Computer Science, and Physics.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Verified Credentials Strip -->
+        <div class="credentials-grid reveal">
+          <div class="credential-card glass-panel spotlight-card">
+            <span class="mono-tag accent-violet">CREDENTIAL 01</span>
+            <h4>Modern Responsive Web Development</h4>
+            <p>HTML5, CSS3 Grid &amp; Flexbox, JavaScript ES6+</p>
+          </div>
+          <div class="credential-card glass-panel spotlight-card">
+            <span class="mono-tag accent-cyan">CREDENTIAL 02</span>
+            <h4>Python &amp; Algorithmic Problem Solving</h4>
+            <p>Data Structures, OOP, and Structured Scripting</p>
+          </div>
+          <div class="credential-card glass-panel spotlight-card">
+            <span class="mono-tag accent-indigo">CREDENTIAL 03</span>
+            <h4>Relational Database &amp; SQL Mastery</h4>
+            <p>MySQL Schema Design, Queries, and Optimization</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         06. CONTACT — DIRECT CHANNELS FINALE
+         ========================================== -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-stage glass-panel spotlight-card reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+
+          <div class="contact-lead">
+            <span class="section-index mono-tag">05 / FINAL TRANSMISSION</span>
+            <h2 class="contact-title">Let&rsquo;s build something unforgettable together.</h2>
+            <p class="contact-subtitle">
+              I&rsquo;m currently open to UI/UX design internships, creative frontend roles, and collaborative product builds. Reach out directly via email, phone, or GitHub.
+            </p>
+
+            <div class="contact-primary-actions">
+              <a href="mailto:runesh0010@gmail.com?subject=Portfolio%20Inquiry%20%E2%80%94%20Runesh%20N" class="btn btn-primary magnetic" data-cursor="Email">
+                <span>Email runesh0010@gmail.com</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </a>
+              <button type="button" class="btn btn-secondary magnetic" id="copy-email-btn" data-copy="runesh0010@gmail.com">
+                <span>Copy Email Address</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-channels">
+            <a href="mailto:runesh0010@gmail.com" class="channel-card">
+              <span class="channel-label mono-tag">EMAIL</span>
+              <span class="channel-value">runesh0010@gmail.com</span>
+            </a>
+
+            <a href="tel:+919788813280" class="channel-card">
+              <span class="channel-label mono-tag">PHONE</span>
+              <span class="channel-value">+91 9788813280</span>
+            </a>
+
+            <a href="https://github.com/runesh0010-alt" target="_blank" rel="noopener noreferrer" class="channel-card">
+              <span class="channel-label mono-tag">GITHUB</span>
+              <span class="channel-value">github.com/runesh0010-alt</span>
+            </a>
+
+            <a href="https://runeshh.online" target="_blank" rel="noopener noreferrer" class="channel-card">
+              <span class="channel-label mono-tag">WEBSITE</span>
+              <span class="channel-value">runeshh.online</span>
+            </a>
+
+            <div class="channel-card channel-static">
+              <span class="channel-label mono-tag">LOCATION</span>
+              <span class="channel-value">Pudukkottai, Tamil Nadu, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Runesh N. Crafted as a creative digital experience.</p>
+      <div class="footer-actions">
+        <button type="button" class="replay-intro-btn mono-tag" id="replay-intro-btn">REPLAY INTRO</button>
+        <a href="#hero" class="back-to-top mono-tag">BACK TO TOP &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-scrim" id="modal-scrim"></div>
+    <div class="modal-dialog glass-panel">
+      <div class="modal-header">
+        <div>
+          <span class="mono-tag accent-cyan" id="modal-category">CASE STUDY</span>
+          <h3 class="modal-title" id="modal-title">Project Title</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close case study">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-overview" id="modal-overview"></p>
+
+        <div class="modal-sections">
+          <div class="modal-block">
+            <h4 class="mono-tag">PROBLEM STATEMENT</h4>
+            <p id="modal-problem"></p>
+          </div>
+          <div class="modal-block">
+            <h4 class="mono-tag">DESIGN &amp; DEVELOPMENT APPROACH</h4>
+            <p id="modal-approach"></p>
+          </div>
+        </div>
+
+        <div class="modal-block">
+          <h4 class="mono-tag">KEY FEATURES</h4>
+          <ul class="modal-features" id="modal-features"></ul>
+        </div>
+
+        <div class="modal-block">
+          <h4 class="mono-tag">TECHNOLOGY STACK</h4>
+          <div class="project-tech" id="modal-tech"></div>
+        </div>
+
+        <div class="modal-footer-links" id="modal-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <script type="module" src="js/hero3d.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
